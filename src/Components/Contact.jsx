@@ -1,17 +1,26 @@
-import React, { useState } from "react";
+import { lazy, useEffect, useState } from "react";
 import { CONTACT } from "../constants";
 import { motion } from "framer-motion";
-import { RiMailLine, RiPhoneLine, RiMapPinLine, RiGithubLine, RiLinkedinBoxLine } from "react-icons/ri";
+import { RiMailLine, RiMapPinLine } from "react-icons/ri";
+import Lazy3D from "./three/Lazy3D";
+import GlobeFallback from "./three/GlobeFallback";
+
+const GlobeScene = lazy(() => import("./three/GlobeScene"));
+
+// _gotcha is Formspree's honeypot: hidden from people, so a filled value marks a bot and Formspree drops it.
+const EMPTY_FORM = { name: '', email: '', subject: '', message: '', _gotcha: '' };
 
 const Contact = () => {
-    const [formData, setFormData] = useState({
-        name: '',
-        email: '',
-        subject: '',
-        message: ''
-    });
+    const [formData, setFormData] = useState(EMPTY_FORM);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitStatus, setSubmitStatus] = useState(null);
+
+    // Hide the success or error message after a few seconds.
+    useEffect(() => {
+        if (!submitStatus) return undefined;
+        const timer = setTimeout(() => setSubmitStatus(null), 5000);
+        return () => clearTimeout(timer);
+    }, [submitStatus]);
 
     const handleChange = (e) => {
         setFormData({
@@ -29,80 +38,73 @@ const Contact = () => {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
+                    Accept: 'application/json',
                 },
                 body: JSON.stringify(formData),
             });
 
             if (response.ok) {
                 setSubmitStatus('success');
-                setFormData({ name: '', email: '', subject: '', message: '' });
+                setFormData(EMPTY_FORM);
             } else {
                 setSubmitStatus('error');
             }
-        } catch (error) {
+        } catch {
             setSubmitStatus('error');
         } finally {
             setIsSubmitting(false);
-            setTimeout(() => setSubmitStatus(null), 5000);
         }
     };
 
     return (
-        <div className="border-t border-neutral-800 pb-20">
+        <div id="contact" className="border-t border-white/10 pb-20">
+            <p className="mt-20 eyebrow">
+                Let’s work together
+            </p>
             <motion.h2
                 whileInView={{ opacity: 1, y: 0 }}
-                initial={{ opacity: 0, y: -100 }}
+                initial={{ opacity: 0, y: -50 }}
                 transition={{ duration: 0.5 }}
-                className="my-20 text-center text-4xl"
+                className="section-title mb-16"
             >
-                Get In Touch
+                <span className="text-white">
+                    Get In Touch
+                </span>
             </motion.h2>
 
-            <div className="max-w-4xl mx-auto px-8">
+            <div className="max-w-6xl mx-auto grid gap-10 lg:grid-cols-2 lg:items-center">
+              <div>
                 {/* Contact Information */}
-                <motion.div 
-                    whileInView={{ opacity: 1, y: 0 }}
-                    initial={{ opacity: 0, y: 50 }}
-                    transition={{ duration: 0.5 }}
-                    className="mb-16"
-                >
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        {/* Location */}
-                        <div className="flex flex-col items-center text-center p-6 border border-neutral-800 rounded-lg hover:border-purple-500/50 transition-colors duration-300">
-                            <RiMapPinLine className="text-3xl text-purple-400 mb-3" />
-                            <h3 className="text-sm text-neutral-400 mb-2">Location</h3>
-                            <p className="text-neutral-300">{CONTACT.address}</p>
-                        </div>
-
-                        {/* Email */}
-                        <div className="flex flex-col items-center text-center p-6 border border-neutral-800 rounded-lg hover:border-purple-500/50 transition-colors duration-300">
-                            <RiMailLine className="text-3xl text-purple-400 mb-3" />
-                            <h3 className="text-sm text-neutral-400 mb-2">Email</h3>
-                            <a
-                                href={`mailto:${CONTACT.email}`}
-                                className="text-neutral-300 hover:text-purple-400 transition-colors"
-                            >
-                                {CONTACT.email}
-                            </a>
-                        </div>
-
-                        {/* Phone */}
-                        <div className="flex flex-col items-center text-center p-6 border border-neutral-800 rounded-lg hover:border-purple-500/50 transition-colors duration-300">
-                            <RiPhoneLine className="text-3xl text-purple-400 mb-3" />
-                            <h3 className="text-sm text-neutral-400 mb-2">Phone</h3>
-                            <p className="text-neutral-300">{CONTACT.phoneNo}</p>
-                        </div>
-                    </div>
-                </motion.div>
-
-                {/* Social Links */}
                 <motion.div
                     whileInView={{ opacity: 1, y: 0 }}
                     initial={{ opacity: 0, y: 50 }}
-                    transition={{ duration: 0.5, delay: 0.2 }}
-                    className="mb-16"
+                    transition={{ duration: 0.5 }}
+                    className="mb-8"
                 >
-                    
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+                        {/* Location */}
+                        <div className="flex items-center gap-4 p-4 border border-white/10 rounded-lg bg-slate-900/40 hover:border-purple-500/50 transition-colors duration-300">
+                            <RiMapPinLine className="shrink-0 text-2xl text-purple-400" />
+                            <div className="min-w-0">
+                                <h3 className="text-sm text-white/60">Location</h3>
+                                <p className="text-white/85">{CONTACT.address}</p>
+                            </div>
+                        </div>
+
+                        {/* Email */}
+                        <div className="flex items-center gap-4 p-4 border border-white/10 rounded-lg bg-slate-900/40 hover:border-purple-500/50 transition-colors duration-300">
+                            <RiMailLine className="shrink-0 text-2xl text-purple-400" />
+                            <div className="min-w-0">
+                                <h3 className="text-sm text-white/60">Email</h3>
+                                <a
+                                    href={`mailto:${CONTACT.email}`}
+                                    className="break-words text-white/85 hover:text-purple-400 transition-colors"
+                                >
+                                    {CONTACT.email}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                 </motion.div>
 
                 {/* Contact Form */}
@@ -111,8 +113,8 @@ const Contact = () => {
                     initial={{ opacity: 0, y: 50 }}
                     transition={{ duration: 0.5, delay: 0.4 }}
                 >
-                    <div className="border border-neutral-800 rounded-lg p-8">
-                        <h3 className="text-2xl mb-6 text-center">Send a Message</h3>
+                    <div className="rounded-xl border border-white/10 bg-slate-900/50 p-6 sm:p-8 backdrop-blur-sm">
+                        <h3 className="mb-6 text-center text-2xl font-semibold text-white">Send a Message</h3>
                         
                         {submitStatus === 'success' && (
                             <div className="mb-6 p-4 bg-green-900/20 border border-green-500/50 rounded-lg text-green-400 text-sm text-center">
@@ -127,9 +129,20 @@ const Contact = () => {
                         )}
 
                         <form onSubmit={handleSubmit} className="space-y-6">
+                            {/* Honeypot: hidden from people and screen readers; bots tend to fill it */}
+                            <input
+                                type="text"
+                                name="_gotcha"
+                                value={formData._gotcha}
+                                onChange={handleChange}
+                                tabIndex={-1}
+                                autoComplete="off"
+                                aria-hidden="true"
+                                className="hidden"
+                            />
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div>
-                                    <label htmlFor="name" className="block text-sm text-neutral-400 mb-2">
+                                    <label htmlFor="name" className="form-label">
                                         Name
                                     </label>
                                     <input
@@ -139,13 +152,13 @@ const Contact = () => {
                                         value={formData.name}
                                         onChange={handleChange}
                                         required
-                                        className="w-full px-4 py-3 bg-transparent border border-neutral-800 rounded-lg focus:outline-none focus:border-purple-500 transition-colors text-neutral-300"
+                                        className="form-input"
                                         placeholder="Your name"
                                     />
                                 </div>
                                 
                                 <div>
-                                    <label htmlFor="email" className="block text-sm text-neutral-400 mb-2">
+                                    <label htmlFor="email" className="form-label">
                                         Email
                                     </label>
                                     <input
@@ -155,14 +168,14 @@ const Contact = () => {
                                         value={formData.email}
                                         onChange={handleChange}
                                         required
-                                        className="w-full px-4 py-3 bg-transparent border border-neutral-800 rounded-lg focus:outline-none focus:border-purple-500 transition-colors text-neutral-300"
-                                        placeholder="your.email@example.com"
+                                        className="form-input"
+                                        placeholder="you@example.com"
                                     />
                                 </div>
                             </div>
                             
                             <div>
-                                <label htmlFor="subject" className="block text-sm text-neutral-400 mb-2">
+                                <label htmlFor="subject" className="form-label">
                                     Subject
                                 </label>
                                 <input
@@ -172,13 +185,13 @@ const Contact = () => {
                                     value={formData.subject}
                                     onChange={handleChange}
                                     required
-                                    className="w-full px-4 py-3 bg-transparent border border-neutral-800 rounded-lg focus:outline-none focus:border-purple-500 transition-colors text-neutral-300"
+                                    className="form-input"
                                     placeholder="What's this about?"
                                 />
                             </div>
                             
                             <div>
-                                <label htmlFor="message" className="block text-sm text-neutral-400 mb-2">
+                                <label htmlFor="message" className="form-label">
                                     Message
                                 </label>
                                 <textarea
@@ -188,7 +201,7 @@ const Contact = () => {
                                     onChange={handleChange}
                                     required
                                     rows="6"
-                                    className="w-full px-4 py-3 bg-transparent border border-neutral-800 rounded-lg focus:outline-none focus:border-purple-500 transition-colors text-neutral-300 resize-none"
+                                    className="form-input resize-none"
                                     placeholder="Your message..."
                                 />
                             </div>
@@ -196,13 +209,21 @@ const Contact = () => {
                             <button
                                 type="submit"
                                 disabled={isSubmitting}
-                                className="w-full bg-purple-600 hover:bg-purple-700 text-white font-medium py-3 px-6 rounded-lg transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="btn-primary w-full py-3 disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 {isSubmitting ? 'Sending...' : 'Send Message'}
                             </button>
                         </form>
                     </div>
                 </motion.div>
+              </div>
+
+              {/* 3D globe on large screens; a static globe where 3D is off */}
+              <Lazy3D
+                  scene={GlobeScene}
+                  fallback={<GlobeFallback />}
+                  className="relative hidden lg:block h-[560px]"
+              />
             </div>
         </div>
     );

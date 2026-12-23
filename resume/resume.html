@@ -1,0 +1,130 @@
+<!doctype html>
+<!-- Source of public/Lokesh-Desilla-Resume.pdf. After editing, run: npm run resume -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lokesh Desilla – Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 10mm 12mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Inter, Arial, sans-serif; font-size: 9.1pt; line-height: 1.38; color: #1e293b; }
+  a { color: inherit; text-decoration: none; }
+  h1 { font-family: "Space Grotesk", Inter, sans-serif; font-size: 22pt; line-height: 1.05; color: #0f172a; letter-spacing: -0.01em; }
+  .role { font-size: 11pt; font-weight: 600; color: #0e7490; margin-top: 3pt; }
+  .contact { margin-top: 5pt; color: #334155; font-size: 8.6pt; }
+  .contact span + span::before { content: "·"; margin: 0 5pt; color: #94a3b8; }
+  .contact-links { margin-top: 1pt; }
+  h2 { font-family: "Space Grotesk", Inter, sans-serif; font-size: 10pt; text-transform: uppercase; letter-spacing: 0.12em; color: #0e7490; border-bottom: 1px solid #cbd5e1; padding-bottom: 2pt; margin: 9pt 0 4pt; }
+  .summary { color: #1e293b; }
+  .job { margin-bottom: 6pt; break-inside: avoid; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; }
+  .job-title { font-weight: 700; color: #0f172a; font-size: 9.6pt; }
+  .job-title .company { font-weight: 600; color: #334155; }
+  .dates { color: #475569; font-size: 8.5pt; white-space: nowrap; }
+  .note { color: #475569; font-style: italic; font-size: 8.5pt; margin-top: 1pt; }
+  ul { margin: 3pt 0 0 12pt; }
+  li { margin-bottom: 2pt; padding-left: 1pt; }
+  li strong { color: #0f172a; font-weight: 600; }
+  .stack { color: #475569; font-size: 8.5pt; }
+  .skills { display: grid; grid-template-columns: 112pt 1fr; row-gap: 2pt; }
+  .skills dt { font-weight: 600; color: #0f172a; }
+  .skills dd { color: #1e293b; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Lokesh Desilla</h1>
+    <p class="role">Full Stack Software Engineer</p>
+    <p class="contact">
+      <span>Srikakulam, India</span>
+      <span><a href="mailto:lokeshdesilla038@gmail.com">lokeshdesilla038@gmail.com</a></span>
+      <span>+91 6301562173</span>
+    </p>
+    <p class="contact contact-links">
+      <span><a href="https://www.linkedin.com/in/lokesh-desilla-48245b278/">linkedin.com/in/lokesh-desilla-48245b278</a></span>
+      <span><a href="https://desillalokesh.github.io/portfolio/">desillalokesh.github.io/portfolio</a></span>
+    </p>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <p class="summary">
+      Full Stack Software Engineer with 1.5+ years of experience building scalable web applications, cross-platform
+      mobile apps, SaaS platforms and API integrations with React, Django, React Native and PostgreSQL. I turn complex
+      business requirements into reliable, maintainable software, improve performance and support production systems,
+      and I am working towards a Forward Deployed Engineer role.
+    </p>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+
+    <div class="job">
+      <div class="job-head">
+        <p class="job-title">Junior Full Stack Developer <span class="company">· Mahiti Infotech</span></p>
+        <p class="dates">Apr 2026 – Present</p>
+      </div>
+      <p class="note">Moved from SocialBytes Technologies, its sister company, based on project requirements.</p>
+      <ul>
+        <li><strong>ATOS</strong> (multi-studio wellness platform): built the React + TypeScript web app and the versioned Django REST Framework API with role- and studio-scoped access, plus Sesami booking, Shopify and HubSpot integrations; cut guest-session database queries from 520 to 88.</li>
+        <li><strong>Convene</strong> (configurable NGO MIS on Laravel, React and React Native): built the multi-channel notifications module (in-app, email, push, SMS, WhatsApp), BigQuery publishing for Looker Studio and load-testing tooling; my fixes took the nightly report job from failing at 1M to completing at 2.8M synthetic form responses.</li>
+        <li><strong>HFF</strong> (community-health training and field reporting): top contributor to the Reporting Tool, building a per-household form rule engine, telehealth sync APIs and a community registry; fixed an N+1 query issue (6,146 queries / 12–15 s to 8 queries / ~45 ms) and set up GitLab CI.</li>
+        <li><strong>Raahi</strong> (eye-health programme for truck drivers): reconciled donor dashboards and reports on PostgreSQL materialized views, built a non-blocking reporting-period freeze and a multi-vendor SMS gateway; sped up the Patient Summary report from about 100 s to 0.1 s.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <p class="job-title">Junior Full Stack Developer <span class="company">· SocialBytes Technologies</span></p>
+        <p class="dates">Aug 2025 – Mar 2026</p>
+      </div>
+      <ul>
+        <li>Full-stack web and cross-platform mobile application development with React, Django and React Native.</li>
+        <li>REST API development and integration, database management and data synchronization, and third-party service integrations.</li>
+        <li>Production troubleshooting and bug resolution, application performance improvements, deployment and maintenance.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <p class="job-title">Software Development Intern <span class="company">· SocialBytes Technologies</span></p>
+        <p class="dates">Jun 2025 – Jul 2025</p>
+      </div>
+      <ul>
+        <li>Full-stack application development, API integration and database operations, feature implementation and debugging.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Personal Project</h2>
+    <div class="job">
+      <div class="job-head">
+        <p class="job-title">Global Transport Management System (GTMS) <span class="company">· Multi-tenant SaaS</span></p>
+        <p class="dates">In development</p>
+      </div>
+      <p class="stack">React, TypeScript, Django REST Framework, React Native (Expo), Mapbox, Docker</p>
+      <ul>
+        <li>Independently designed and built a multi-tenant logistics platform with JWT authentication and dynamic role-based access control, a transport marketplace with bidding, order-to-shipment workflows and public consignment tracking.</li>
+        <li>Built an Expo transporter app with GPS tracking, Mapbox shipment maps, an analytics layer on materialized views and Docker-based deployment.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Technical Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt><dd>Python, JavaScript, TypeScript, SQL</dd>
+      <dt>Frontend</dt><dd>React.js, Tailwind CSS, Vite, Redux Toolkit, TanStack Query, React Hook Form, Zod, HTML5, CSS3, Bootstrap</dd>
+      <dt>Mobile</dt><dd>React Native, Expo, Expo SQLite, EAS</dd>
+      <dt>Backend &amp; APIs</dt><dd>Django, Django REST Framework, Node.js, Express.js, REST APIs, JWT, RBAC, Swagger, Postman</dd>
+      <dt>Data</dt><dd>PostgreSQL, MySQL, SQLite, MongoDB, Redis, Celery, Meilisearch, Milvus</dd>
+      <dt>Analytics</dt><dd>Apache Superset, Google Analytics 4, Chart.js, ApexCharts</dd>
+      <dt>DevOps &amp; Tools</dt><dd>Docker, Jenkins, Linux, AWS S3, Git, GitHub, GitLab</dd>
+      <dt>Integrations</dt><dd>Shopify, Sesami, Mapbox</dd>
+      <dt>Currently learning</dt><dd>Advanced system design, cloud infrastructure, DevOps and CI/CD, forward deployed engineering</dd>
+    </dl>
+  </section>
+</body>
+</html>

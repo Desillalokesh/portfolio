@@ -5,4 +5,8 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   base: '/portfolio/',  // Required for GitHub Pages deployment
   plugins: [react()],
+  build: {
+    // three.js and React Three Fiber form one ~830 kB chunk, loaded lazily only on 3D-capable devices.
+    chunkSizeWarningLimit: 900,
+  },
 })

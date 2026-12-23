@@ -1,102 +1,132 @@
-import React, { useState, useEffect } from 'react'
-import logo from '../assets/personal/pic.webp'
-import { FaGithub, FaInstagram, FaLinkedin } from 'react-icons/fa'
-import { motion } from 'framer-motion'
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import { TbDownload, TbMenu2, TbX } from "react-icons/tb";
+import logo from "../assets/personal/pic.webp";
+import { PROFILE } from "../data/profile";
+import SocialLinks from "./SocialLinks";
+
+const LINKS = [
+    { label: "About", href: "#about" },
+    { label: "Experience", href: "#experience" },
+    { label: "Skills", href: "#technologies" },
+    { label: "Work", href: "#projects" },
+    { label: "Contact", href: "#contact" },
+];
+
+const SECTION_IDS = LINKS.map((link) => link.href.slice(1));
+
+// Id of the section crossing the middle of the screen.
+function useActiveSection(ids) {
+    const [active, setActive] = useState(null);
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            (entries) => entries.forEach((entry) => entry.isIntersecting && setActive(entry.target.id)),
+            { rootMargin: "-45% 0px -50% 0px" },
+        );
+        ids.forEach((id) => {
+            const section = document.getElementById(id);
+            if (section) observer.observe(section);
+        });
+        return () => observer.disconnect();
+    }, [ids]);
+
+    return active;
+}
+
+const ResumeButton = ({ className = "" }) =>
+    PROFILE.resumeUrl && (
+        <a href={PROFILE.resumeUrl} download className={`btn-primary px-4 py-2 text-sm ${className}`}>
+            <TbDownload aria-hidden="true" className="h-4 w-4" />
+            Resume
+        </a>
+    );
 
 const Navbar = () => {
-    const [currentTime, setCurrentTime] = useState('');
+    const [menuOpen, setMenuOpen] = useState(false);
+    const active = useActiveSection(SECTION_IDS);
 
-    // Digital clock effect
     useEffect(() => {
-        const updateTime = () => {
-            const now = new Date();
-            setCurrentTime(now.toLocaleTimeString('en-US', { 
-                hour12: false,
-                hour: '2-digit',
-                minute: '2-digit',
-                second: '2-digit'
-            }));
-        };
-        
-        updateTime();
-        const interval = setInterval(updateTime, 1000);
-        return () => clearInterval(interval);
-    }, []);
+        if (!menuOpen) return undefined;
+        const closeOnEscape = (event) => event.key === "Escape" && setMenuOpen(false);
+        window.addEventListener("keydown", closeOnEscape);
+        return () => window.removeEventListener("keydown", closeOnEscape);
+    }, [menuOpen]);
+
+    const linkClass = (href) =>
+        `rounded-lg px-3 py-2 font-medium transition-colors duration-300 ${
+            active === href.slice(1) ? "text-cyan-300" : "text-white/70 hover:text-white"
+        }`;
 
     return (
-        <motion.nav 
+        <motion.header
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className='border-b border-neutral-800 py-4'
+            className="sticky top-0 z-40 -mx-4 border-b border-white/10 bg-slate-950/70 px-4 backdrop-blur-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8"
         >
-            <div className='flex items-center justify-between'>
-                
-                {/* Logo Section */}
-                <div className="flex items-center gap-4">
-                    <a href="/" aria-label='Home' className="flex items-center">
-                        <img 
-                            src={logo} 
-                            alt="Lokesh Portfolio Logo - Home"
-                            className="w-12 h-12 rounded-full border border-neutral-700 hover:border-purple-500/50 transition-colors duration-300 object-cover"
-                            width="48"
-                            height="48"
-                            loading="lazy"
-                        />
-                    </a>
+            <nav aria-label="Main" className="flex h-16 items-center justify-between gap-4">
+                <a href="#home" className="flex items-center gap-3">
+                    <img
+                        src={logo}
+                        alt=""
+                        width="40"
+                        height="40"
+                        className="h-10 w-10 rounded-full border border-white/15 object-cover"
+                    />
+                    <span className="font-display text-lg font-semibold text-white">{PROFILE.name}</span>
+                </a>
 
-                    {/* Status & Clock */}
-                    <div className="hidden md:flex items-center gap-3 text-xs text-neutral-400">
-                        <div className="flex items-center gap-2">
-                            <div className="w-2 h-2 rounded-full bg-green-500"></div>
-                            <span>Online</span>
-                        </div>
-                        <div className="w-px h-4 bg-neutral-700"></div>
-                        <span className="font-mono">{currentTime}</span>
+                <ul className="hidden items-center gap-1 text-sm lg:flex">
+                    {LINKS.map((link) => (
+                        <li key={link.href}>
+                            <a
+                                href={link.href}
+                                className={linkClass(link.href)}
+                                aria-current={active === link.href.slice(1) ? "true" : undefined}
+                            >
+                                {link.label}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+
+                <div className="hidden items-center gap-2 lg:flex">
+                    <SocialLinks />
+                    <ResumeButton className="ml-2" />
+                </div>
+
+                <button
+                    type="button"
+                    onClick={() => setMenuOpen((open) => !open)}
+                    aria-expanded={menuOpen}
+                    aria-controls="mobile-menu"
+                    aria-label={menuOpen ? "Close menu" : "Open menu"}
+                    className="grid h-10 w-10 place-items-center rounded-lg border border-white/15 text-white lg:hidden"
+                >
+                    {menuOpen ? <TbX aria-hidden="true" className="h-5 w-5" /> : <TbMenu2 aria-hidden="true" className="h-5 w-5" />}
+                </button>
+            </nav>
+
+            {menuOpen && (
+                <div id="mobile-menu" className="border-t border-white/10 pb-4 lg:hidden">
+                    <ul className="flex flex-col gap-1 pt-3 text-base">
+                        {LINKS.map((link) => (
+                            <li key={link.href}>
+                                <a href={link.href} onClick={() => setMenuOpen(false)} className={`block ${linkClass(link.href)}`}>
+                                    {link.label}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                    <div className="mt-3 flex items-center gap-2 px-3">
+                        <SocialLinks />
+                        <ResumeButton className="ml-auto" />
                     </div>
                 </div>
+            )}
+        </motion.header>
+    );
+};
 
-                {/* Social Links */}
-                <div className='flex items-center gap-4'>
-                    <motion.a 
-                        href="https://www.linkedin.com/in/lokesh-desilla-48245b278/" 
-                        target='_blank' 
-                        rel='noopener noreferrer' 
-                        aria-label='LinkedIn'
-                        whileHover={{ scale: 1.1 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="text-2xl text-neutral-400 hover:text-blue-400 transition-colors duration-300"
-                    >
-                        <FaLinkedin />
-                    </motion.a>
-
-                    <motion.a 
-                        href="https://github.com/Desillalokesh" 
-                        target='_blank' 
-                        rel='noopener noreferrer' 
-                        aria-label='GitHub'
-                        whileHover={{ scale: 1.1 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="text-2xl text-neutral-400 hover:text-neutral-100 transition-colors duration-300"
-                    >
-                        <FaGithub />
-                    </motion.a>
-
-                    <motion.a 
-                        href="https://www.instagram.com/amigo_lokii/" 
-                        target='_blank' 
-                        rel='noopener noreferrer' 
-                        aria-label='Instagram'
-                        whileHover={{ scale: 1.1 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="text-2xl text-neutral-400 hover:text-purple-400 transition-colors duration-300"
-                    >
-                        <FaInstagram />
-                    </motion.a>
-                </div>
-            </div>
-        </motion.nav>
-    )
-}
-
-export default Navbar
+export default Navbar;

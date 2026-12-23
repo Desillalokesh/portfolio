@@ -29,10 +29,21 @@ export default [
       ...react.configs['jsx-runtime'].rules,
       ...reactHooks.configs.recommended.rules,
       'react/jsx-no-target-blank': 'off',
+      // React 18 only passes the lowercase fetchpriority attribute through to the DOM.
+      'react/no-unknown-property': ['error', { ignore: ['fetchpriority'] }],
+      // Content shapes are typed in src/types; prop-types would add a runtime dependency.
+      'react/prop-types': 'off',
       'react-refresh/only-export-components': [
         'warn',
         { allowConstantExport: true },
       ],
+    },
+  },
+  {
+    // React Three Fiber elements are three.js objects, not DOM nodes.
+    files: ['src/Components/three/**/*.{js,jsx}'],
+    rules: {
+      'react/no-unknown-property': 'off',
     },
   },
 ]
